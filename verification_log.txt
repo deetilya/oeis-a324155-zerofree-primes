@@ -1,0 +1,54 @@
+OEIS A324155 | Private verification record | 30 December 2026
+Raditya Muhyidin Wijaya | Independent Researcher | ORCID 0009-0000-7625-6596
+
+Manuscript and source bundles
+  Engine: Tectonic 0.17.0
+  Invocation in each source directory: tectonic --keep-logs manuscript.tex
+  Release build: exit 0, 14 pages
+  TAR.GZ: extracted to a new empty directory, 5/5 files identical, exit 0, 14 pages
+  ZIP: CRC test passed, fresh extraction, 5/5 files identical, exit 0, 14 pages
+  Both archive builds matched all 14 release pages pixel for pixel at 1.4x.
+  Source: 0 non-ASCII bytes in manuscript.tex
+  Each final TeX log: 0 undefined references, 0 undefined citations,
+  0 overfull boxes (0 above 3 pt), 0 warnings and 0 missing characters
+  Static check: 47 unique labels, 70 resolved references, 11/11 bibliography items cited
+  Privacy checks: source, notes, programs, logs, rendered text, PDF metadata,
+  hyperlinks, archive members and archive metadata passed.
+  Tectonic was used for all three builds. No separate pdfLaTeX run.
+
+Rational replay
+  Python 3.14.8 with assertions enabled
+  Invocation: python verify_analytic_and_small_bases.py
+  Release and both extracted copies: exit 0, identical stdout to audit_replay.log
+  Public density tables: ten pairs and four triples, C = 2033
+  Cutoff: L = 5760000000, U = 201600000, E > 101, required logarithm < 89
+  Direct counts: A(2) = 4, A(3) = 498
+  Four comparisons and propagation: 17/17 for bases 4 through 20
+  Table 1: 19/19 leading blocks matched
+  Table 2: three witnesses, all 12 positive margins matched an independent
+  record to relative tolerance 1e-10. This tolerance applies only to the
+  comparison of displayed decimals. Acceptance uses strict rational signs.
+
+Exhaustive interval evidence
+  The C++ source and log are byte-identical to the supplied, verified run.
+  The C++ source retains the original three-byte UTF-8 signature.
+  No new exhaustive C++ run was made during packaging.
+  Build: c++ -O3 -std=c++20 verify_finite_bases_mpfr.cpp -o verify_finite -lmpfr -lgmp
+  Run: ./verify_finite 21 18000000
+  GNU MPFR 4.2.2, precision 128, one thread, range [21, 18000000)
+  Successful bases 17999979, failures 0, adjusted exponents 2, maximum k 28
+  Least displayed lower endpoint 1.71387686534e-15 at (14284541,319758014,23), column 1
+  This is a computer-assisted proof. No Lean 4 formalization is claimed.
+
+SHA-256 (raw file bytes, paths relative to release root)
+a4e19492b4f7c16337006bd280eb2fde0082065079abbfeb3b78e0e4f7ff7e26  arxiv/oeis-a324155-zerofree-primes-arxiv.tar.gz
+fc9e52400e3319ae434d70982d06380daf831cdde4396c7f4f0d9d9c97903cfa  arxiv/oeis-a324155-zerofree-primes-arxiv.zip
+1f2823c58bbac74487cad75e13345c7ea0071fb0bff91a40433caf06027073cd  code/audit_replay.log
+d8b3e93ef43a73afc37e1b19d96fc145273031287de3fbbe7c747561dc3bbf3e  code/mpfr_exhaustive.log
+54c513b049af033843bc4980e0873470144ce6b694d3aaca6f14aca8ff3f9e0e  code/verify_analytic_and_small_bases.py
+01cd53590748975d3455f061632a3255cf52d5f713deadf7ef32fd225475d6dd  code/verify_finite_bases_mpfr.cpp
+4904fb234d74019cdc8c1a1628826af2e65c952aa47cfbe68955b2ee7e86393d  paper/manuscript.log
+627b3fc0244c7103d07ebb15b2376aa8a4de55541ec4f917d325321266d33a78  paper/manuscript.pdf
+d7b32e978579e3f49b9ad836cbf03ee0c6d05e690d33eaa680f01bd8b0f5cc0e  paper/manuscript.tex
+c427f3cb765d66ad29f4de9e7e6f209820f36f953e5c71460f910fbc25048179  README.md
+90ccb87b92adb7e90635940f351fddaea6c167f4fdd873c8c886dee3f44ede42  STAGE_B_LITERATURE_BASELINE.md

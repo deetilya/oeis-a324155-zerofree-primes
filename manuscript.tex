@@ -1,0 +1,906 @@
+\ifdefined\XeTeXversion\else
+  \ifdefined\pdfoutput
+\pdfoutput=1
+  \fi
+\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\usepackage{amssymb,booktabs}
+\ifXeTeX
+  \usepackage[xetex,hidelinks]{hyperref}
+\else
+  \usepackage[hidelinks]{hyperref}
+\fi
+\hypersetup{
+  pdftitle={The last crossing of the prime and zerofree counting functions},
+  pdfauthor={Raditya Muhyidin Wijaya},
+  pdfsubject={An unconditional proof of Fischer's conjecture on OEIS A324155},
+  pdfkeywords={zerofree integers, primes, OEIS A324155, zero density, interval arithmetic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Zf}{Z_b}
+\newcommand{\Bstar}{18\,000\,000}
+\newcommand{\Lstar}{5\,760\,000\,000}
+\newcommand{\Ustar}{201\,600\,000}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+\title[Zerofree integers and OEIS A324155]{The last crossing of the prime
+and zerofree counting functions}
+\author{Raditya Muhyidin Wijaya}
+\thanks{Independent Researcher. ORCID
+\href{https://orcid.org/0009-0000-7625-6596}{0009-0000-7625-6596}.}
+\date{30 December 2026}
+\subjclass[2020]{11A63 (primary); 11N05, 11M26, 11Y35 (secondary)}
+\keywords{zerofree integers, prime-counting function, OEIS A324155, explicit prime bounds, zero-density estimates, interval arithmetic}
+
+\begin{abstract}
+For each base $b\ge2$, let $A$ be the greatest integer for which the
+number of primes up to $A$ does not exceed the number of positive integers
+up to $A$ having no zero digit in base $b$. We prove that $A$ has at
+least three digits and that the second digit from the left is zero.
+This proves Hieronymus Fischer's representation conjecture for OEIS A324155.
+Complementing digits gives two lower bounds for the number of zerofree
+integers near the end of a block. For $b\ge\Bstar$ we compare these bounds
+with prime counts in intervals, using an explicit zero-density estimate
+and a common truncation of the explicit formula. For smaller bases,
+concavity reduces the problem to a finite computation with rigorous
+error bounds. The proof is unconditional.
+\end{abstract}
+\maketitle
+
+\section{The last admissible integer}\label{sec:start}
+
+Call a positive integer \emph{zerofree} in base $b$ if every digit in
+the usual base-$b$ expansion is nonzero. Write $\Zf(x)$ for the number of
+such integers at most $x$, and $\pi(x)$ for the number of primes at most
+$x$. We call $N\in\mathbb Z_{\ge0}$ admissible if $\pi(N)\le\Zf(N)$.
+The sequence in \cite{oeis}, indexed from $b=2$, is
+\[
+ A=A(b)=\sup\{N\in\mathbb Z_{\ge0}:\pi(N)\le\Zf(N)\}.
+\]
+In 2019 Hieronymus Fischer conjectured a restriction on the position of
+$A$ within the block determined by the leading digit. We prove the
+following sharper localization.
+
+\begin{theorem}\label{thm:main}
+For every integer $b\ge2$ the supremum $A(b)$ is a maximum. There are
+integers $m>1$, $1\le k<b$ and $j$ such that
+\begin{equation}\label{eq:strong}
+ A(b)=k b^m+j,\qquad 0\le j<b^{m-1}.
+\end{equation}
+In particular the offset satisfies Fischer's inequality
+\[
+ 0\le j<\frac{b^{m+1}-1}{b-1}-b^m.
+\]
+\end{theorem}
+
+Indeed, the division in the conjecture is exact. The quotient is
+$1+b+\cdots+b^m$, so subtraction gives
+\begin{equation}\label{eq:quot}
+ \frac{b^{m+1}-1}{b-1}-b^m
+ =1+b+\cdots+b^{m-1}=\frac{b^m-1}{b-1}\ge b^{m-1}.
+\end{equation}
+Thus it suffices to locate $A$ in the initial part of a block on which
+the second digit vanishes. There $\Zf$ is constant. The difficulty is
+to rule out a later return to admissibility when that count starts
+growing again.
+
+Throughout, $\log$ denotes the natural logarithm. Put $q=b-1$ and
+$D=q/b$. We use Dusart's inequalities \cite[Theorem~6.9, (6.6)]{dusart}
+\begin{equation}\label{eq:dusart}
+ \pi(x)\ge\frac{x}{\log x-1}\quad(x>5393),\qquad
+ \pi(x)\le\frac{x}{\log x-1.1}\quad(x>60184).
+\end{equation}
+
+\begin{lemma}\label{lem:max}
+The admissible set is nonempty and finite. The maximum $A$ satisfies
+$\pi(A)=\Zf(A)$, and $A+1$ is prime.
+\end{lemma}
+\begin{proof}
+The integer $1$ is admissible. Fix $b$ and take $b^m\le N<b^{m+1}$.
+There are $q^i$ zerofree strings of length $i$. For large $m$,
+\[
+ \Zf(N)\le\sum_{i=1}^{m+1}q^i\le(m+1)q^{m+1},\qquad
+ \pi(N)>\frac{b^m}{(m+1)\log b}
+\]
+by \eqref{eq:dusart}. The ratio of the bounds is
+$q(m+1)^2D^m\log b\to0$, including when $q=1$. Hence the supremum is
+attained. Now $\pi(A+1)>\Zf(A+1)\ge\Zf(A)\ge\pi(A)$, and $\pi$ can
+increase by at most one. This forces the asserted equality and the
+primality of $A+1$.
+\end{proof}
+
+We use two ways to exclude a later crossing. For large $b$ we start
+at $A$ and compare increments up to the end of the block. For the
+remaining bases we identify one admissible point and exclude all
+sufficiently large integers by comparing chords. Both arguments use
+the same digit count.
+
+\section{Counting backwards from a block endpoint}\label{sec:digits}
+
+For $m\ge1$ write $P=b^m$. In the block with leading digit
+$1\le k<b$, put $X=(k+1)P-1$ and $B_k=\Zf(kP-1)$. When the base
+is fixed we abbreviate $\Zf$ to $Z$. For integer $0\le h\le b^m$ let
+$F_m(h)$ count the integers in $[0,h)$ which, written with exactly
+$m$ digits by padding on the left with zeros, have no digit equal to
+$q$. For the empty string put $F_0(0)=0$ and $F_0(1)=1$.
+
+\begin{lemma}\label{lem:digits}
+For $0\le h\le P$ one has
+\begin{align}
+ Z(X)-Z(X-h)&=F_m(h),\label{eq:complement}\\
+ F_m(h)&\ge D^m h,\label{eq:slope}\\
+ F_m(h)&\ge D^{m-1}h\qquad(0\le h\le q b^{m-1}).\label{eq:slope2}
+\end{align}
+For $h>0$ one also has $F_m(h)\ge D^{\lceil\log_b h\rceil}h$.
+\end{lemma}
+\begin{proof}
+Write $X-r=kP+(P-1-r)$ for $0\le r<h$. All $m$ digits of $P-1$
+are $q$, so subtraction replaces each padded digit $d$ by $q-d$
+without borrowing. The leading digit $k$ is unchanged. The $h$
+integers obtained are precisely those in $(X-h,X]$, giving
+\eqref{eq:complement}.
+
+We prove \eqref{eq:slope} by induction, starting with $F_0(h)=h$.
+For $h\le qb^{m-1}$ write $h=i b^{m-1}+r$, $0\le r<b^{m-1}$.
+Each full leading-digit block contributes $q^{m-1}$ strings. Thus
+\[
+ F_m(h)=i q^{m-1}+F_{m-1}(r)
+ \ge i q^{m-1}+D^{m-1}r=D^{m-1}h.
+\]
+This includes $i=q$, when $r=0$. It proves \eqref{eq:slope2} and
+implies \eqref{eq:slope} on this range. Beyond it the count stays at
+$q^m\ge D^m h$. Finally, if $\ell=\lceil\log_b h\rceil$, all integers
+below $h$ fit into $\ell$ digits. Extra leading zeros avoid $q$,
+so $F_m(h)=F_\ell(h)$, also for $h=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+For every $b\ge2$ one has $Z(X)=B_k+q^m$ and
+\[
+ Z(kP)=Z(kP+P/b-1)=B_k.
+\]
+If $b>2$, then
+\begin{equation}\label{eq:B}
+ B_k=kq^m+\frac{q^m-q}{b-2},\qquad
+ Z(b^d-1)=\frac{q^{d+1}-q}{b-2}\quad(d\ge1).
+\end{equation}
+For $b=2$ one has $Z(2^d-1)=d$.
+\end{lemma}
+\begin{proof}
+There are $q^m$ zerofree choices for the trailing digits. The first
+$P/b$ integers of the block have a zero immediately after $k$.
+Before the block there are $\sum_{i=1}^m q^i+(k-1)q^m$ choices.
+Summing the geometric series gives both formulas for $b>2$.
+In base two only one string of each positive length is zerofree.
+\end{proof}
+
+\section{A uniform estimate for prime increments}\label{sec:prime}
+
+The following estimate supplies the precision needed for long
+intervals. We keep the numerical parameters explicit to specify
+where the computation ends and the analytic argument begins. Put
+\[
+ \begin{gathered}
+ L_0=\Lstar,\qquad a=0.035,\qquad f=0.034,\\
+ c=1-f=0.966,\qquad g=1-3a=0.895,\qquad C=2033.
+ \end{gathered}
+\]
+Every decimal constant in an inequality denotes an exact rational
+number. Section~\ref{sec:arithmetic} gives the elementary enclosures
+used to check the numerical comparisons.
+
+\begin{theorem}\label{thm:increment}
+Let $A$ be real with $L=\log A\ge L_0$. For every real $h$ with
+$A^c\le h\le A$,
+\begin{equation}\label{eq:increment}
+ \pi(A+h)-\pi(A)<\frac{h}{L-1}.
+\end{equation}
+\end{theorem}
+
+In this section set $T=A^a$ and $U=\log T=aL\ge\Ustar$.
+We count the nontrivial zeros $\rho=\beta+i\gamma$ of the Riemann
+zeta function with multiplicity. The height cutoff $|\gamma|\le T$
+includes both signs and both endpoints.
+
+\subsection{Small heights and the zero-free region}
+\begin{lemma}\label{lem:smallzeros}
+There is no nontrivial zero with $|\gamma|\le3$. For $T\ge3$ the
+number $n_T$ of zeros with $|\gamma|\le T$ satisfies
+$n_T<(1+T^2)/10<T^2$.
+\end{lemma}
+\begin{proof}
+We recall the product argument for the completed function
+\[
+ \xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+ \qquad\text{\cite[Ch.~12]{davenport}}.
+\]
+For clarity, let $\omega(x)=\sum_{n\ge1}\e^{-\pi n^2 x}$.
+Integrating term by term for $\Re s>1$ gives
+$\int_0^\infty\omega(x)x^{s/2}\dd x/x=\pi^{-s/2}\Gamma(s/2)\zeta(s)$.
+Splitting at $1$ and applying the Gaussian Poisson summation identity
+$1+2\omega(x)=x^{-1/2}(1+2\omega(1/x))$ gives
+\[
+ \xi(s)=\tfrac12+\tfrac12 s(s-1)
+ \int_1^\infty\omega(x)[x^{s/2}+x^{(1-s)/2}]\frac{\dd x}{x}.
+\]
+The integral converges locally uniformly and is invariant under
+$s\mapsto1-s$. In particular $\xi(0)=\xi(1)=1/2$.
+Since $\omega(x)\ll\e^{-\pi x}$ for $x\ge1$, on $|s|\le R$,
+$R\ge2$, the integral is bounded by a constant times
+$\Gamma((R+1)/2)$. Stirling's formula gives
+$\log\max_{|s|\le R}|\xi(s)|=O(R\log R)$.
+Thus $\xi$ is entire of order at most one. The zeros are exactly the
+nontrivial zeros, in $0\le\beta\le1$ by the Euler product and reflection.
+Hadamard factorization gives constants $u,v$ with
+\[
+ \xi(s)=\e^{u+vs}\prod_\rho(1-s/\rho)\e^{s/\rho},
+ \qquad \sum_\rho|\rho|^{-2}<\infty.
+\]
+Subtract the logarithmic derivatives at $1$ and $0$. Reflection
+makes the difference $2\xi'(1)/\xi(1)$, and the product gives
+\[
+ 2\frac{\xi'(1)}{\xi(1)}
+   =\sum_\rho\left(\frac1{1-\rho}+\frac1\rho\right).
+\]
+The paired terms are absolutely summable. Taking real parts and using
+$\rho\mapsto1-\rho$ gives twice $\sum_\rho\beta/|\rho|^2$ on the
+right. At $1$ use $\zeta(s)=1/(s-1)+\gamma_E+O(s-1)$ and
+$\Gamma'(1/2)/\Gamma(1/2)=-\gamma_E-2\log2$ (by duplication), where
+$\gamma_E$ denotes Euler's constant. Consequently
+\begin{equation}\label{eq:sumzero}
+ \sum_\rho\frac{\beta}{|\rho|^2}
+ =1+\frac{\gamma_E}{2}-\frac12\log(4\pi)<\frac1{20}.
+\end{equation}
+Indeed $\gamma_E<\sum_{j=1}^{200}1/j-\log200<0.58$ by decreasing
+convergence, and $\log(4\pi)>\log12>2.48$.
+
+A zero of height at most $3$ in absolute value would give one with
+$\beta\ge1/2$ by reflection. This zero would contribute at least
+$(1/2)/(1+3^2)=1/20$. Also the sum of the real parts through height
+$T$ is $n_T/2$ by the same symmetry. Their contribution is at least
+$n_T/(2(1+T^2))$. Both assertions follow from \eqref{eq:sumzero}.
+\end{proof}
+
+Mossinghoff, Trudgian and Yang \cite[Theorem~1.1, (1.5)]{mty} exclude
+zeros for $|t|\ge3$ in the closed region
+\[
+ \sigma\ge1-\frac{1}{55.241(\log|t|)^{2/3}(\log\log|t|)^{1/3}}.
+\]
+Both logarithms in the denominator are positive and increasing in
+$|t|$ there. Lemma~\ref{lem:smallzeros} therefore gives, throughout
+our sum,
+\begin{equation}\label{eq:width}
+ \beta<1-\nu,\qquad
+ \nu=\frac{1}{55.241\,U^{2/3}(\log U)^{1/3}}<\tfrac1{10}.
+\end{equation}
+The last inequality follows on cubing, since $\log U>19$.
+
+\subsection{Two bounds for the same zero count}
+Let $N(\sigma,T)$ count zeros with $\beta\ge\sigma$ and
+$0<\gamma\le T$. Write $N_\pm(\sigma,T)$ for the count with
+$|\gamma|\le T$ instead. By conjugation and
+Lemma~\ref{lem:smallzeros}, $N_\pm=2N$. The work of Kadiri, Lumley
+and Ng \cite{kln} gives historical background on explicit density
+bounds. We use the following two public estimates, either of which
+suffices for the argument.
+
+\begin{lemma}\label{lem:density}
+If $U=\log T\ge\Ustar$ and $0.9\le\sigma\le1$, then, with
+$\delta=1-\sigma$,
+\begin{equation}\label{eq:density}
+ N_\pm(\sigma,T)\le C U^3\e^{3U\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First apply Fiori, Kadiri and Swidinsky
+\cite[Corollary~2.9, (2.17), Table~8]{fks} for $T\ge3\cdot10^{12}$.
+In the $a_1=0.77$ panel the ten closed intervals
+$[j/100,(j+1)/100]$, $90\le j\le99$, have respective column maxima
+$17.4194$ and $2.8915$ for $\widetilde c_1$ and $\widetilde c_2$.
+They count $0<\gamma<T$. Apply their bound at $T'>T$ and let
+$T'\downarrow T$ to include $\gamma=T$ by continuity of the majorant.
+The interval bounds give, without interpolation,
+\[
+ N(\sigma,T)\le18T^{8\delta/3}U^{3+2\delta}+3U^2 .
+\]
+Here $U/3-2\log U>67\,199\,961$ at $U=\Ustar$ and the derivative
+$1/3-2/U$ stays positive. Hence
+$T^{8\delta/3}U^{2\delta}\le\e^{3U\delta}$, and doubling gives
+\eqref{eq:density} even with $42$ in place of $C$.
+
+Independently, Chourasiya and Simoni\v{c}
+\cite[Corollary~1, Table~1]{cs} count zeros with multiplicity,
+$\beta\ge\sigma$ and $0<\gamma\le T$, explicitly on p.~1.
+For $T\ge3\cdot10^{12}$ they give
+\[
+ N(\sigma,T)\le B_1 T^{3\delta/(2-\sigma)}
+ U^{(7-5\sigma)/(2-\sigma)}+B_2 U^2+B_3 U .
+\]
+Here $B_i$ denote local coefficients. The last four intervals,
+with endpoints $j/32$ for $28\le j\le32$,
+cover $[0.9,1]$ and have $B_1\le46.06$, $B_2\le5.745$ and
+$B_3\le101.9$. Since $3/(2-\sigma)\le3$ and
+$(7-5\sigma)/(2-\sigma)\le3$, we obtain
+\[
+ N_\pm(\sigma,T)\le2(46.06+5.745+101.9)U^3\e^{3U\delta}
+ <2033U^3\e^{3U\delta}.
+\]
+Both applications are within range since $U\ge\Ustar>\log(3\cdot10^{12})$.
+\end{proof}
+
+\subsection{The weighted sum}
+\begin{lemma}\label{lem:sum}
+For $L\ge L_0$ and $T=A^a$,
+\[
+ S=\sum_{|\gamma|\le T}A^{\beta-1}<\frac{1}{2L}.
+\]
+\end{lemma}
+\begin{proof}
+Each term is bounded by $A^{-1/10}$ plus, if $\beta>0.9$, the
+integral of $LA^{\sigma-1}$ from $0.9$ to $\beta$. Sum first and
+use \eqref{eq:width}. The choice of strict or weak inequality at
+individual jumps does not change the integral. Substituting
+$\delta=1-\sigma$ and using Lemmas~\ref{lem:smallzeros}
+and~\ref{lem:density} gives
+\begin{align*}
+ S&\le T^2 A^{-1/10}
+ +L\int_{0.9}^{1-\nu} A^{\sigma-1} N_\pm(\sigma,T)\dd\sigma\\
+ &\le \e^{-0.03L}+CU^3 L\int_\nu^{0.1}\e^{-gL\delta}\dd\delta
+ \le \e^{-0.03L}+\frac Cg U^3\e^{-E},\qquad E=gL\nu.
+\end{align*}
+The first term is below $1/(4L)$ because
+$0.03L-\log(4L)>172\,799\,976$ at $L_0$ and the difference increases.
+For the second term the required comparison is
+$E>\log(4CU^3 L/g)$. At $L_0$ we have
+\begin{align*}
+ E^3&=\frac{g^3 L}{55.241^3 a^2\log U}>1\,045\,784>101^3,\\
+ \log(4CU^3 L/g)&<88.955<89.
+\end{align*}
+Since $\log U>19$, the formula for $E^3$ shows that $E$ increases.
+In fact,
+\[
+ \frac{\dd E}{\dd\log L}
+ =\frac E3\left(1-\frac1{\log U}\right)>31,
+ \qquad
+ \frac{\dd\log(4CU^3L/g)}{\dd\log L}=4 .
+\]
+Thus the second term too is below $1/(4L)$ on the whole range.
+\end{proof}
+
+\subsection{Subtracting at a common height}
+\begin{proof}[Proof of Theorem~\ref{thm:increment}]
+Write $\psi(y)=\sum_{p^r\le y}\log p$, where $p$ runs over primes
+and $r\ge1$ over integers, with full weight at equality.
+Cully-Hugill and Johnston \cite[Theorem~1.2, Table~4]{chj} give
+\begin{equation}\label{eq:explicit}
+ \left|\psi(y)-y+\sum_{|\gamma|\le T}\frac{y^\rho}{\rho}\right|
+ \le 2.045\,\frac{y\log y}{T}
+\end{equation}
+for $\log y\ge1000$ and $\max(51,\log y)<T<(y^{1/10}-2)/2$.
+We use their row $(\log x_M,\alpha,\lambda,M)=(1000,1/10,1.05,2.045)$.
+
+The same height $T$ works for $y=A$ and $y=A+h$.
+Indeed $L\le\log y<2L<T$ and $2T+2<4T<A^{1/10}$, since
+$aL>\log(2L)$ and $(0.1-a)L>\log4$ at $L_0$ and both differences
+increase. Subtracting the two formulas now pairs every zero term.
+For each such term,
+\[
+ \left|\frac{(A+h)^\rho-A^\rho}{\rho}\right|
+ =\left|\int_A^{A+h}t^{\rho-1}\dd t\right|
+ \le h A^{\beta-1}.
+\]
+After division by $h$, the combined error in \eqref{eq:explicit}
+is at most
+\[
+ \frac{2.045(AL+2A\cdot2L)}{Th}
+ <11L\e^{-(a-f)L}<\frac1{4L}.
+\]
+Here $h\ge A^{1-f}$, and $0.001L-\log(44L^2)$ starts above
+$5\,759\,951$ at $L_0$ and has positive derivative. Each prime in
+$(A,A+h]$ contributes at least $L$ to the increment of $\psi$.
+By Lemma~\ref{lem:sum},
+\[
+ L[\pi(A+h)-\pi(A)]
+ \le\psi(A+h)-\psi(A)
+ <h\left(1+\frac{3}{4L}\right)<\frac{hL}{L-1}.
+\]
+Dividing by $L$ proves \eqref{eq:increment}.
+\end{proof}
+
+\section{Bases at least eighteen million}\label{sec:large}
+
+\begin{theorem}\label{thm:large}
+If $b\ge\Bstar$, then \eqref{eq:strong} holds with $m\ge20b$.
+\end{theorem}
+\begin{proof}
+Let $u=b^{20b}$. We have $\log b>16$, $20/D<21$ and
+$\log(L_0-1.1)>21$. In particular $\log u>320b\ge L_0$.
+Since $\log(1+1/q)\le1/q$, counting only the zerofree integers of
+length $20b$ and using \eqref{eq:dusart} gives
+\[
+ Z(u)\ge q^{20b}\ge u\e^{-20/D}>u\e^{-21}>
+ \frac{u}{\log u-1.1}\ge\pi(u).
+\]
+Thus $A=A(b)\ge u$ and $L=\log A\ge L_0$. Take $m,k$ so that
+$P=b^m$, $1\le k<b$ and $kP\le A<(k+1)P$. Necessarily $m\ge20b$.
+
+Suppose $j=A-kP\ge P/b$. With $X=(k+1)P-1$ set $h=X-A$.
+By Lemma~\ref{lem:max}, $h$ cannot vanish, since $(k+1)P$ is
+composite. Hence $0<h<qb^{m-1}$ and $h\le A$. Lemma~\ref{lem:block}
+gives the strict endpoint comparison
+\[
+ XD^{m-1}-Z(X)
+ =\left(\frac{k+1}{q}-\frac1{b-2}\right)q^m
+ +\frac q{b-2}-D^{m-1}>0 .
+\]
+Indeed $(k+1)(b-2)\ge q$ and $q/(b-2)>1$. Subtracting
+$F_m(h)\ge hD^{m-1}$ from $Z(X)$ yields
+\begin{equation}\label{eq:pivot}
+ \frac A{L-1}\le\pi(A)\le Z(A)<AD^{m-1}.
+\end{equation}
+On the other hand $X>A$ is inadmissible. Subtracting the comparisons
+at $X$ and $A$ gives
+\begin{equation}\label{eq:contra}
+ \pi(A+h)-\pi(A)>Z(X)-Z(A)=F_m(h).
+\end{equation}
+We show that none of the following three ranges allows \eqref{eq:contra}.
+
+\smallskip
+\noindent\emph{Short intervals, $0<h<b$.}
+The integers $0,\ldots,h-1$ avoid $q$ even after padding. Thus
+$F_m(h)=h$, the number of all integers in $(A,A+h]$.
+
+\smallskip
+\noindent\emph{Intermediate intervals, $b\le h<A^c$.}
+Put $t=\log h$ and $\lambda=-\log D/\log b>0$.
+Lemma~\ref{lem:digits} and $\lceil\log_b h\rceil\le1+t/\log b$
+give
+\[
+ \frac{F_m(h)}h\ge D\e^{-\lambda t}.
+\]
+To compare with $2/t$, consider $H(t)=tD\e^{-\lambda t}$ on
+$[\log b,cL]$, a nonempty interval since $A\ge b^{20b}$.
+The second derivative of $\log H(t)$ is $-1/t^2$, so the minimum
+occurs at an endpoint. At the left, $H(\log b)=D^2\log b>16$.
+At the right, $A<b^{m+1}$ and \eqref{eq:pivot} imply
+\[
+ \e^{-\lambda L}\ge D^{m+1}>\frac{D^2}{L},\qquad
+ H(cL)>cD^{1+2c}L^f\ge cD^3L^f>2.
+\]
+For the last step, $\log(cD^3L^f/2)>0.03638$ at
+$b=\Bstar$, $L=L_0$, and the expression increases in both variables.
+Apply Yamada's Brun--Titchmarsh inequality
+\cite[Theorem~2, (13)]{yamada} with modulus and residue both $1$.
+Since $h>1$, it gives
+\[
+ \pi(A+h)-\pi(A)<\frac{2h}{\log h+0.8601}
+ <\frac{2h}{\log h}<F_m(h).
+\]
+
+\noindent\emph{Long intervals, $A^c\le h\le A$.}
+By Theorem~\ref{thm:increment}, \eqref{eq:pivot} and
+\eqref{eq:slope2},
+\[
+ \pi(A+h)-\pi(A)<\frac h{L-1}<hD^{m-1}\le F_m(h).
+\]
+This exhausts the possibilities, contradicting \eqref{eq:contra}
+and proving $j<P/b$.
+\end{proof}
+
+\section{Excluding all later blocks by concavity}\label{sec:chords}
+
+For smaller bases we work with $t=N+1$, so that the final integer
+of a block corresponds to an exact multiple of $P$. Define
+\[
+ G(t)=\frac{t-1}{\log t-1}\qquad(t\ge6000).
+\]
+By \eqref{eq:dusart} at $t-1$ and $\log(t-1)<\log t$ we have
+$\pi(t-1)\ge G(t)$. Direct differentiation gives
+\[
+ G''(t)=\frac{2(t-1)-(t+1)(\log t-1)}{t^2(\log t-1)^3}<0,
+\]
+since $\log t>3$.
+
+\begin{lemma}[Chord comparison]\label{lem:chord}
+On $[kP,(k+1)P]$ the values of $Z(t-1)$ at integer $t$ lie on or
+below the chord joining the endpoint values. This chord has slope
+$D^m$. On $[kP+P/b,(k+1)P]$ the analogous assertion holds with
+slope $D^{m-1}$. On either interval with left endpoint at least
+$6000$, strict domination by $G$ at both endpoints excludes every
+$t-1$ in the interval from the admissible set.
+\end{lemma}
+\begin{proof}
+Put $h=(k+1)P-t$. By \eqref{eq:complement} and \eqref{eq:slope},
+\[
+ Z(t-1)\le B_k+q^m-D^m((k+1)P-t).
+\]
+The line has the correct value at the left because $D^mP=q^m$.
+On the shorter interval $h\le qb^{m-1}$, so \eqref{eq:slope2}
+gives the line of slope $D^{m-1}$ through the same right endpoint.
+The new left value is $B_k$ by Lemma~\ref{lem:block}, and
+$D^{m-1}(P-P/b)=q^m$. Concavity places $G$ above the chord of $G$.
+If the two endpoint differences are positive, their linear
+interpolation is positive everywhere, giving
+$\pi(t-1)\ge G(t)>Z(t-1)$.
+\end{proof}
+
+For fixed $m$, all the full chords meet with the same slope, so
+their union is one line on $[P,bP]$. The same comparison therefore
+works across any consecutive collection of full blocks.
+
+\begin{lemma}[Propagation]\label{lem:tail}
+For $d\ge1$ with $b^d\ge6000$, let
+\[
+ V_d=\begin{cases}q^{d+1}/(b-2),& b>2,\\ d,& b=2.\end{cases}
+ \qquad
+ R_d=b\,\frac{d\log b-1}{(d+1)\log b-1}.
+\]
+If $G(b^d)>V_d$ and $R_d>V_{d+1}/V_d$, then no $N\ge b^d-1$
+is admissible.
+\end{lemma}
+\begin{proof}
+Since $(b^{d+1}-1)/(b^d-1)>b$, we have
+$G(b^{d+1})/G(b^d)>R_d$. The quantity
+$R_d=b(1-\log b/((d+1)\log b-1))$ increases with $d$.
+The target ratio is $q$ for $b>2$ and $(d+1)/d$ for $b=2$,
+hence never increases. Induction gives $G(b^r)>V_r\ge Z(b^r-1)$
+for every $r\ge d$. Apply the full chords on each $[b^r,b^{r+1}]$.
+\end{proof}
+
+\begin{proposition}[Four inequalities]\label{prop:cert}
+Suppose $b>2$, $m\ge2$, $P=b^m$, $1\le k<b$,
+$kP+P/b\ge6000$ and $(m+1-q)\log b>1$. Then \eqref{eq:strong}
+holds for this $m,k$ if
+\begin{align}
+ \pi(kP)&< B_k, \label{eqcert:a}\\
+ G(kP+P/b)&>B_k, \label{eqcert:b}\\
+ G((k+1)P)&>B_k+q^m, \label{eqcert:c}\\
+ G(bP)&>\frac{q^{m+2}}{b-2}. \label{eqcert:d}
+\end{align}
+\end{proposition}
+\begin{proof}
+By \eqref{eqcert:a} and Lemma~\ref{lem:block}, $A\ge kP$.
+Inequalities \eqref{eqcert:b} and \eqref{eqcert:c} exclude $t-1$
+on the partial block $kP+P/b\le t\le(k+1)P$. For the remaining
+full blocks up to $bP$ use \eqref{eqcert:c} and \eqref{eqcert:d}
+with $Z(bP-1)<V_{m+1}$. If $k=b-1$ there is only the common
+endpoint. Finally $R_d>q$ is equivalent to $(d-q)\log b>1$.
+Lemma~\ref{lem:tail} applies at $d=m+1$ by \eqref{eqcert:d}.
+Thus all integers $N\ge kP+P/b-1$ are excluded, as required.
+\end{proof}
+
+\section{The finite computation}\label{sec:arithmetic}
+
+We give the details of the two verifiers so the numerical part can
+be reproduced from the inequalities alone. The prime upper bound
+used in both is Axler's \cite[Proposition~5]{axler}. For $x>1$,
+\begin{equation}\label{eq:axler}
+ \pi(x)<x\sum_{i=1}^8\frac{\alpha_i}{\log^i x},
+\end{equation}
+where the coefficients in increasing order of $i$ are
+\[
+ \begin{array}{rrrr}
+ 1,&1,&2,&6.024334,\\
+ 24.024334,&120.12167,&720.73002,&6098.
+ \end{array}
+\]
+
+\subsection{Rational enclosures}
+The Python verifier uses integer arithmetic and rational intervals.
+For a positive rational $x\ge1$ write $x=2^e y$ with $1\le y<2$.
+To handle $x<1$, negate the bounds for $\log(1/x)$ in reverse
+order. For $1\le y\le2$ put $v=(y-1)/(y+1)\in[0,1/3]$.
+Integrating the geometric series for $2/(1-v^2)$ yields
+\[
+ \log y=2\sum_{i=0}^{71}\frac{v^{2i+1}}{2i+1}+R,\qquad
+ 0\le R\le\frac{2v^{145}}{1-v^2}\le\frac9{4\cdot3^{145}}.
+\]
+Use the same formula at $y=2$ to enclose $\log2$. With scale
+$S_0=2^{192}$, each of the 72 scaled summands loses less than one
+unit on rounding down, and $S_0 R<1$. If $J$ is the sum of the
+floors, the closed interval $[J,J+73]/S_0$ therefore encloses the
+reduced logarithm. Adding $e$ times the enclosure for $\log2$
+completes the computation. All subsequent sign tests take the
+endpoint unfavorable to the claimed inequality. For example, the
+lower estimate for $E^3$ uses the upper endpoint for $\log U$.
+
+\subsection{Bases two through twenty}
+\begin{proposition}\label{prop:small}
+For $2\le b\le20$ the values of $m,k$ in
+Table~\ref{tab:small} satisfy \eqref{eq:strong}.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{Leading blocks for the small bases. The entries give the
+exponent and leading digit, in that order.}\label{tab:small}
+\centering
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+$b$&$m$&$k$&$b$&$m$&$k$&$b$&$m$&$k$\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+ 2& 2&1& 9&38&2&16& 85&3\\
+ 3& 5&2&10&45&1&17& 92&5\\
+ 4&10&1&11&51&1&18&100&1\\
+ 5&15&1&12&58&1&19&107&1\\
+ 6&20&4&13&64&4&20&114&4\\
+ 7&26&2&14&71&2&&&\\
+ 8&32&2&15&78&2&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For $(b,d)=(2,13),(3,8)$ scan $1\le n<b^d$ in order, starting
+both counts at zero. Increment $Z$ if successive divisions of $n$
+by $b$ reach quotient zero with all remainders nonzero. Increment
+$\pi$ if $n\ge2$ and no integer from $2$ through
+$\lfloor\sqrt n\rfloor$ divides $n$. The first test reads precisely
+the digits of $n$. The second detects every composite since one
+factor is at most $\sqrt n$. After both increments retain the latest
+$n$ with $\pi(n)\le Z(n)$. The two scans give
+\[
+ A(2)=4=1\cdot2^2+0,\qquad A(3)=498=2\cdot3^5+12.
+\]
+Indeed the verifier checks $G(b^d)>V_d$ and $R_d>V_{d+1}/V_d$
+at $b^d=8192,6561$, respectively. Lemma~\ref{lem:tail} excludes
+the remaining integers. The offsets are $0<2^1$ and $12<3^4$.
+
+For the other 17 rows the verifier forms $P$ and $B_k$ exactly.
+It uses lower endpoints for logarithms in \eqref{eq:axler} to
+majorize $\pi(kP)$, and upper endpoints in the denominators of $G$
+to give lower bounds. It checks \eqref{eqcert:a}--\eqref{eqcert:d}
+and the ratio comparison at $d=m+1$, cross-multiplying with the
+smaller logarithm on the left and the larger on the right. All
+arguments of $G$ are at least $6000$ and every test passes.
+Proposition~\ref{prop:cert} gives the conclusion.
+\end{proof}
+
+\subsection{Four normalized margins}
+For $21\le b<\Bstar$ we impose $m\ge2b$. Then
+\[
+ P\ge21^{42}>2^{168},\quad \log P\ge42\log21>100,\quad
+ \frac1P<\frac{q}{(b-2)P}<\epsilon=2^{-110},
+\]
+since $q/(b-2)\le20/19$. Also $(m+1-q)\log b>1$.
+For $r=1/\log x$ and $\log x>100$, positivity of the coefficients
+and $\sum_{i=3}^8\alpha_i/100^{i-3}<3$ reduce \eqref{eq:axler} to
+\begin{equation}\label{eq:axler3}
+ \pi(x)<x(r+r^2+3r^3).
+\end{equation}
+For a candidate $1\le k<b$, abbreviate
+\[
+ v=\log b,\quad w=D^m,\quad s=\frac1{b-2},\quad
+ z=(k+s)w,\quad t=mv+\log k .
+\]
+
+\begin{lemma}\label{lem:margins}
+Under the preceding hypotheses the four comparisons
+\eqref{eqcert:a}--\eqref{eqcert:d} follow, respectively, from strict
+positivity of the four numbers
+\begin{align}
+ M_1&=(z-\epsilon)t-k(1+1/t+3/t^2),\label{eq:m1}\\
+ M_2&=k+1/b-\epsilon-z(t+1/(bk)-1),\label{eq:m2}\\
+ M_3&=k+1-\epsilon-(z+w)(mv+\log(k+1)-1),\label{eq:m3}\\
+ M_4&=b-\epsilon-(b+s)w((m+1)v-1).\label{eq:m4}
+\end{align}
+\end{lemma}
+\begin{proof}
+Divide by $P$ throughout. By \eqref{eq:B},
+\[
+ z-\epsilon<B_k/P=z-qs/P<z.
+\]
+Since $t=\log(kP)$, multiplying the normalized upper bound
+\eqref{eq:axler3} by $t$ gives $k(1+1/t+3/t^2)$. A positive $M_1$
+places this below $(z-\epsilon)t$, proving \eqref{eqcert:a}.
+
+For $u=k+1/b,k+1,b$ we have
+\[
+ \frac{G(uP)}P=\frac{u-1/P}{mv+\log u-1}>
+ \frac{u-\epsilon}{mv+\log u-1}.
+\]
+All denominators are positive. For the first $u$, the denominator
+is $t+\log(1+1/(bk))-1\le t+1/(bk)-1$.
+Thus $M_2>0$ makes the quotient exceed $z>B_k/P$.
+For the second $u$, $M_3>0$ makes it exceed $z+w>(B_k+q^m)/P$.
+Finally $q^2/(b-2)=b+s$, so the target in \eqref{eqcert:d} divided
+by $P$ is exactly $(b+s)w$. This proves the implication for $M_4$.
+\end{proof}
+
+\subsection{Exhaustive interval verification}
+\begin{proposition}\label{prop:mpfr}
+For each integer $21\le b<\Bstar$ there exist $m\ge2b$ and
+$1\le k<b$ for which $M_1,M_2,M_3,M_4$ are all positive.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The C++ verifier loops over this half-open range in unit steps.
+To propose $m$ it starts with $x=2b\log b$ and performs twelve
+floating-point iterations
+\[
+ x\ \longleftarrow\
+ \frac{\log(x\log b-1)+\log(1+1/(b-2))}{-\log(1-1/b)}.
+\]
+This is suggested by equality in the normalized start comparison
+at $k=1$ using $1/(\log P-1)$ for the prime density. After checking
+$2b\le x<10^{10}$ it tries $m_0=\lfloor x\rfloor$, then $m_0-1$
+and $m_0+1$ if needed. The proof requires no accuracy or convergence
+property of this iteration.
+
+For each trial the program checks $m\ge2b$, $mv>100$ and $M_4>0$.
+It then tries $1\le k\le\min(128,b-1)$ in order until it certifies
+$M_3>0$. For that $k$ it requires $M_1>0$ and $M_2>0$. If either
+test fails it abandons this $m$. This shortcut could miss a witness,
+but every accepted pair passes all four tests.
+
+The comparisons use GNU MPFR 4.2.2 \cite{mpfr} with two 128-bit
+endpoints for each interval. Integer inputs and $\epsilon$ are exact.
+The executable requires an unsigned long of at least eight bytes.
+The bounds on $x,b,k$ ensure that the adjacent exponents, $2b$ and
+$bk$ fit in that type. Lower endpoints round toward $-\infty$ and
+upper endpoints toward $+\infty$. Addition uses matching endpoints
+and subtraction uses opposite endpoints. For nonnegative factors
+products use matching endpoints, and division by a positive interval
+uses opposite endpoints. The program checks the sign restrictions.
+Integer powers of nonnegative intervals use directed powers at both
+ends. For the logarithm of an integer, the program rounds down.
+If the operation is exact both endpoints coincide. Otherwise the
+next representable value above the result encloses the logarithm
+from above. These rules preserve containment by induction over each
+expression. A test succeeds only for a finite, strictly positive
+lower endpoint.
+
+The run accepted $17\,999\,979$ bases with zero failures. The largest
+accepted $k$ was $28$. The first two rows of Table~\ref{tab:thin}
+are the only changes from $m_0$, each to $m_0-1$. The last row gives
+the smallest lower endpoint reported after conversion to double for
+display. This diagnostic conversion plays no role in acceptance.
+The program checks that the number of successes equals
+$\Bstar-21$ and that the failure count vanishes.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Three sensitive witnesses. The last column approximates the
+smallest of the four margins in each row.}\label{tab:thin}
+\centering
+\small
+\begin{tabular}{rrrcr}
+\toprule
+$b$&$m$&$k$&Index&Margin\\
+\midrule
+$7\,121\,455$ &$153\,897\,878$&27&1&$1.6252887151\cdot10^{-9}$\\
+$12\,831\,674$&$285\,707\,103$&27&3&$1.1850716735\cdot10^{-10}$\\
+$14\,284\,541$&$319\,758\,014$&23&1&$1.7138768653\cdot10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an independent check on these three witnesses, the Python program
+encloses $D^m$ by binary powering at scale $S_0$. Starting with
+$\lfloor S_0D\rfloor$ and $\lfloor S_0D\rfloor+1$, each multiplication
+of nonnegative scaled integers $x,y$ uses $\lfloor xy/S_0\rfloor$
+below and $\lfloor xy/S_0\rfloor+1$ above, with the respective
+endpoints as inputs. This includes every squaring. Substitution with
+the rational logarithm bounds confirms all twelve strict signs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:max} proves existence. Proposition~\ref{prop:small}
+gives \eqref{eq:strong} through base $20$. For $21\le b<\Bstar$,
+Proposition~\ref{prop:mpfr} and Lemma~\ref{lem:margins} verify the
+hypotheses of Proposition~\ref{prop:cert}. Theorem~\ref{thm:large}
+covers every larger base. Equation~\eqref{eq:quot} then gives the
+conjectured bound.
+\end{proof}
+
+\begin{corollary}
+If $p_i$ denotes the $i$th prime and $m,k$ are as in
+Theorem~\ref{thm:main}, then $A(b)=p_{B_k+1}-1$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:strong} and Lemma~\ref{lem:block}, $Z(A)=B_k$.
+Lemma~\ref{lem:max} gives $\pi(A)=B_k$ and $A+1$ prime.
+\end{proof}
+
+\section*{Reproducibility and disclosures}
+\subsection*{Data and Code Availability}
+The accompanying programs contain all inputs.
+Each program produces the indicated verification record.
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Program & Output\\
+\midrule
+\texttt{verify\_analytic\_and\_small\_bases.py}&\texttt{audit\_replay.log}\\
+\texttt{verify\_finite\_bases\_mpfr.cpp}&\texttt{mpfr\_exhaustive.log}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+\noindent Run the Python program with assertions enabled. For the exhaustive
+check, compile the C++20 program with MPFR and GMP on a system with
+a 64-bit \texttt{unsigned long}. Pass the arguments
+\texttt{21 18000000}. No external prime tables are needed.
+
+\subsection*{Disclosure on AI Use}
+The author used Codex and Antigravity to assist with proof development,
+checking, programming and preparation of the manuscript. The proof
+includes computer-assisted verification using exact rational arithmetic
+in Python and outward-rounded 128-bit MPFR arithmetic in C++.
+There is no Lean~4 formalization of this proof. The author takes full
+responsibility for the mathematics, the computations and the text.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem{axler}
+C. Axler, \emph{Effective estimates for some functions defined over primes},
+Integers \textbf{24} (2024),
+\href{https://math.colgate.edu/~integers/y34/y34.pdf}{Paper \#A34}.
+
+\bibitem{cs}
+S. Chourasiya and A. Simoni\v{c},
+\emph{An explicit form of Ingham's zero density estimate},
+\arx{2507.15184v2} (2025).
+
+\bibitem{chj}
+M. Cully-Hugill and D. R. Johnston,
+\emph{On the error term in the explicit formula of Riemann--von Mangoldt},
+Int. J. Number Theory \textbf{19} (2023), no.~6, 1205--1228.
+\arx{2111.10001v5}.
+
+\bibitem{davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H. L. Montgomery, Grad. Texts in Math. \textbf{74},
+Springer, New York, 2000.
+
+\bibitem{dusart}
+P. Dusart, \emph{Estimates of some functions over primes without R.H.},
+\arx{1002.0442} (2010).
+
+\bibitem{fks}
+A. Fiori, H. Kadiri and J. Swidinsky,
+\emph{Sharper bounds for the Chebyshev function $\psi(x)$},
+J. Math. Anal. Appl. \textbf{527} (2023),
+\doi{10.1016/j.jmaa.2023.127426}{127426}. \arx{2204.02588v3}.
+
+\bibitem{mpfr}
+L. Fousse, G. Hanrot, V. Lef\`evre, P. P\'elissier and P. Zimmermann,
+\emph{MPFR: A multiple-precision binary floating-point library with correct
+rounding}, ACM Trans. Math. Softw. \textbf{33} (2007), no.~2,
+\doi{10.1145/1236463.1236468}{Article 13}.
+\href{https://www.mpfr.org/mpfr-4.2.2/mpfr.html}{GNU MPFR 4.2.2 manual}.
+
+\bibitem{kln}
+H. Kadiri, A. Lumley and N. Ng,
+\emph{Explicit zero density for the Riemann zeta function},
+J. Math. Anal. Appl. \textbf{465} (2018),
+\doi{10.1016/j.jmaa.2018.04.071}{22--46}.
+
+\bibitem{mty}
+M. J. Mossinghoff, T. S. Trudgian and A. Yang,
+\emph{Explicit zero-free regions for the Riemann zeta-function},
+Res. Number Theory \textbf{10} (2024),
+\doi{10.1007/s40993-023-00498-y}{Article 11}. \arx{2212.06867}.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+entry \href{https://oeis.org/A324155}{A324155}, H. Fischer,
+February 22, 2019. \url{https://oeis.org/A324155}.
+
+\bibitem{yamada}
+T. Yamada, \emph{Explicit improvements of the Brun--Titchmarsh theorem
+for arbitrary intervals}, \arx{2312.16090} (2023).
+
+\end{thebibliography}
+\end{document}

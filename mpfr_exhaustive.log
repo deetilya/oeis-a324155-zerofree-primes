@@ -1,0 +1,14 @@
+MPFR 4.2.2, precision 128, one thread, range [21,18000000)
+through 1999999 failures 0
+through 3999999 failures 0
+through 5999999 failures 0
+adjusted b=7121455 initial=153897879 verified m=153897878 k=27
+through 7999999 failures 0
+through 9999999 failures 0
+through 11999999 failures 0
+adjusted b=12831674 initial=285707104 verified m=285707103 k=27
+through 13999999 failures 0
+through 15999999 failures 0
+through 17999999 failures 0
+good=17999979 failures=0 adjusted=2 max_k=28 seconds=452.787
+least margin (rounded for display) 1.71387686534e-15 b=14284541 m=319758014 k=23 col=1

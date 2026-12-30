@@ -1,0 +1,21 @@
+b >= 18000000 L >= 5760000000 U >= 201600000 C = 2033
+log B > 16.705882315860
+log(L0 - 1.1) > 22.474203311463
+BT lower endpoint D^2 log B >= 16.705880459651
+log(BT upper endpoint bound / 2) >= 0.036384120600
+truncation log surplus >= 5759951.267403742773
+low-zero log surplus >= 172799976.139502327225
+U/3 - 2 log U >= 67199961.756407811677
+both public density estimates OK at C = 2033
+E^3 >= 1045784.552589000599
+required log <= 88.954085329595
+dE/dlog L >= 31.906023131881
+analytic bound OK: E > 101 vs requirement < 89 at cutoff, increasing surplus
+b 2 last 4 tail starts at t = 8192
+b 3 last 498 tail starts at t = 6561
+b=4..20 all four inequalities and propagation OK
+MPFR common bounds OK: P>2^168, q/((b-2)*P)<2^-110, Axler cubic coefficient < 3
+independent b,m,k 7121455 153897878 27 margins 1.6252887151e-09 1.3879545389e-07 3.0959400689e-09 1.1772034834e-08
+independent b,m,k 12831674 285707103 27 margins 2.4590371053e-09 7.5473117325e-08 1.1850716735e-10 5.5970485587e-08
+independent b,m,k 14284541 319758014 23 margins 1.7138768653e-15 7.0005747843e-08 2.8498302316e-09 0.0073074688558
+PASS; see verify_finite_bases_mpfr.cpp and mpfr_exhaustive.log for exhaustive b=21..17999999
